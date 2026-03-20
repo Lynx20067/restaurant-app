@@ -1,0 +1,186 @@
+/* menu.css - High-Quality Professional Restaurant Menu */
+
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fafafa;
+    color: #333;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(90deg, #0945b5, #0945b5);
+    color: #fff;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+.header h1 {
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav a:hover {
+    color: #ffe6e6;
+    text-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* Menu Grid */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+/* Product Card */
+.card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* Card Image */
+.card img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    border: 2px solid #ffe6e6;
+}
+
+/* Card Title */
+.card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+    text-align: center;
+}
+
+/* Card Price */
+.card .price {
+    font-size: 18px;
+    font-weight: 500;
+    color: #0945b5;
+    margin-bottom: 12px;
+}
+
+/* Quantity Input */
+.card input[type="number"] {
+    width: 80px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    text-align: center;
+    transition: border-color 0.3s ease, transform 0.2s ease;
+}
+
+.card input[type="number"]:focus {
+    border-color: #0945b5;
+    outline: none;
+    transform: scale(1.05);
+}
+
+/* Action Button */
+.action {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.action button {
+    padding: 15px 35px;
+    background: linear-gradient(90deg, #0945b5, #0945b5);
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease, transform 0.2s ease;
+}
+
+.action button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(240, 101, 149, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .nav a {
+        margin-left: 0;
+        margin-right: 15px;
+    }
+
+    .card img {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+@media (max-width: 576px) {
+    .card {
+        padding: 15px;
+    }
+
+    .card h3 {
+        font-size: 18px;
+    }
+
+    .card .price {
+        font-size: 16px;
+    }
+
+    .action button {
+        width: 100%;
+        padding: 15px;
+    }
+}

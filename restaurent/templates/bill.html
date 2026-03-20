@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bill - Restaurant System</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='bill.css') }}">
+
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>🧾 Bill</h2>
+
+        <!-- Cart Items -->
+        <div class="bill-items">
+            {% for item in cart %}
+                <div class="item">
+                    <p>
+                        <strong>{{ item.name }}</strong>  
+                        (x{{ item.qty }})  
+                        <span>₹{{ item.price }}</span>
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Total -->
+        <div class="total">
+            <h3>Total: ₹{{ total }}</h3>
+        </div>
+
+        <!-- Payment -->
+        <div class="payment">
+            <p>Payment Method: <strong>Cash on Delivery</strong></p>
+        </div>
+
+        <!-- Confirm Button -->
+        <div class="confirm">
+            <a href="/confirm">
+                <button>Confirm Order</button>
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

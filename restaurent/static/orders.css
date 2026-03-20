@@ -1,0 +1,133 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Body */
+body {
+    background: linear-gradient(135deg, #f5f7fa, #e4ecf7);
+    min-height: 100vh;
+    padding: 30px;
+}
+
+/* Container */
+.container {
+    max-width: 800px;
+    margin: auto;
+    animation: fadeIn 0.8s ease;
+}
+
+/* Title */
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* Order Card */
+.order-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    animation: slideUp 0.6s ease;
+}
+
+/* Card Animation */
+@keyframes slideUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Hover Effect */
+.order-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* Status */
+.status {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+/* Status Highlight */
+.status strong {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+    color: white;
+}
+
+/* Different Status Colors */
+.status strong:contains("Pending") {
+    background: #f39c12;
+}
+
+.status strong:contains("Preparing") {
+    background: #3498db;
+}
+
+.status strong:contains("Delivered") {
+    background: #2ecc71;
+}
+
+/* Fallback (if :contains not supported) */
+.status strong {
+    background: #ff7e5f;
+}
+
+/* Items List */
+.items p {
+    margin: 5px 0;
+    padding: 8px 12px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+/* Item Hover */
+.items p:hover {
+    background: #ffe0d6;
+    transform: translateX(5px);
+}
+
+/* Divider */
+hr {
+    border: none;
+    height: 1px;
+    background: #ddd;
+    margin: 20px 0;
+}
+
+/* Fade In */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .order-card {
+        padding: 15px;
+    }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel - Restaurant System</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Admin Panel</h2>
+
+        <!-- Add Product Section -->
+        <div class="section">
+            <h3>Add Product</h3>
+            <form method="POST" class="form">
+                <input type="text" name="name" placeholder="Product Name" required>
+                <input type="number" name="price" placeholder="Price" required>
+                
+                <input type="number" name="stock" placeholder="Available Stock" required>
+                <input type="file" name="image" required>
+                <button type="submit">Add Product</button>
+            </form>
+        </div>
+        <!-- Existing Products Section -->
+        <div class="section">
+            <h3>Existing Products</h3>
+            {% for p in products %}
+                <div class="product">
+                    <img src="{{ p.image }}" alt="{{ p.name }}">
+                    <p><strong>{{ p.name }}</strong></p>
+                    <p>Price: ₹{{ p.price }}</p>
+                    <p>Stock: {{ p.stock }}</p>
+                    <a href="/delete_product/{{ p.id }}" class="delete-btn">Delete</a>
+                </div>
+                <hr>
+            {% endfor %}
+        </div>
+        <!-- Orders Section -->
+        <div class="section">
+            <h3>Orders</h3>
+        
+            {% for o in orders %}
+                <div class="order">
+                    <p><strong>{{ o.user }}</strong> - {{ o.status }}</p>
+                    {% if o.status != 'Delivered' %}
+                        <a href="/deliver/{{ loop.index0 }}" class="deliver-btn">Mark Delivered</a>
+                    {% endif %}
+                </div>
+                <hr>
+            {% endfor %}
+        </div>
+
+        </div>
+        
+    </div>
+
+</body>
+</html>

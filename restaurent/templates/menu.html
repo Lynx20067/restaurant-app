@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu - My Restaurant</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Online Restaurent</h1>
+        <div class="nav">
+            <a href="/orders">My Orders</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </header>
+
+    <!-- Menu Section -->
+    <div class="container">
+
+        <form method="POST" action="/order">
+
+            <div class="menu-grid">
+                {% for p in products %}
+                <div class="card">
+                    <img src="{{ p.image }}" alt="{{ p.name }}">
+                    <h3>{{ p.name }}</h3>
+                    <p class="price">₹{{ p.price }}</p>
+
+                    <input type="number" name="{{ p.id }}" value="0" min="0" max="{{ p.stock }}">
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="action">
+                <button type="submit">Next</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

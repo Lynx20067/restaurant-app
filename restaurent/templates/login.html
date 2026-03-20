@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Restaurant System</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+
+</head>
+<body>
+
+    <div class="login-container">
+        <form method="POST" class="login-form">
+            <h2>Login</h2>
+
+            <input type="text" name="username" placeholder="Email or Phone" required>
+
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit">Login</button>
+
+            <p>Don't have an account? <a href="/signup">Signup</a></p>
+        </form>
+    </div>
+
+</body>
+</html>

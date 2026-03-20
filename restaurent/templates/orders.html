@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Orders - Restaurant System</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='orders.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>📦 My Orders</h2>
+
+        <!-- Orders List -->
+        {% for o in orders %}
+            <div class="order-card">
+
+                <p class="status">
+                    Status: <strong>{{ o.status }}</strong>
+                </p>
+
+                <div class="items">
+                    {% for i in o["items"] %}
+                        <p>{{ i.name }} × {{ i.qty }}</p>
+                    {% endfor %}
+                </div>
+
+            </div>
+            <hr>
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>
